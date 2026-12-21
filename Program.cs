@@ -7,24 +7,96 @@ class Program
     // Пример: CountSubject(расписание, "Математика") → 3
     static int CountSubject(Lesson[] lessons, string subject)
     {
-        // TODO: напишите решение здесь
-        return 0;
+         int count = 0;
+
+    for (int i = 0; i < lessons.Length; i++)
+    {
+        if (lessons[i].Subject == subject)
+        {
+            count++;
+        }
+    }
+
+        return count;
     }
 
     // 2) День (1–6), в который больше всего пар. Если таких дней несколько — самый ранний.
     //    Если пар нет совсем — 0.
     static int BusiestDay(Lesson[] lessons)
     {
-        // TODO: напишите решение здесь
-        return 0;
+         int bestDay = 0;
+         int maxCount = 0;
+
+         for (int day = 1; day <= 6; day++)
+    {
+        int count = 0;
+
+        for (int i = 0; i < lessons.Length; i++)
+        {
+            if (lessons[i].Day == day)
+            {
+                count++;
+            }
+        }
+
+        if (count > maxCount)
+        {
+            maxCount = count;
+            bestDay = day;
+        }
+    }
+       return bestDay;
     }
 
     // 3) Сколько «окон» в день day: свободных пар между первой и последней парой этого дня.
     //    Пары 1, 3 и 6 → окна 2, 4, 5 → 3. Если в этот день пар нет — 0.
     static int Windows(Lesson[] lessons, int day)
     {
-        // TODO: напишите решение здесь
+        int first = 7;
+    int last = 0;
+
+    for (int i = 0; i < lessons.Length; i++)
+    {
+        if (lessons[i].Day == day)
+        {
+            if (lessons[i].Pair < first)
+            {
+                first = lessons[i].Pair;
+            }
+
+            if (lessons[i].Pair > last)
+            {
+                last = lessons[i].Pair;
+            }
+        }
+    }
+
+    if (last == 0)
+    {
         return 0;
+    }
+
+    int count = 0;
+
+    for (int pair = first + 1; pair < last; pair++)
+    {
+        bool found = false;
+
+        for (int i = 0; i < lessons.Length; i++)
+        {
+            if (lessons[i].Day == day && lessons[i].Pair == pair)
+            {
+                found = true;
+                break;
+            }
+        }
+
+        if (!found)
+        {
+            count++;
+        }
+    }
+        return count;
     }
 
     // 4) Строка расписания на день: название дня, двоеточие и пары по порядку номеров через "; ".
@@ -33,8 +105,31 @@ class Program
     // Пример: "Сб: 2) Физическая культура, спортзал; 3) Математика, 214"
     static string DayLine(Lesson[] lessons, int day)
     {
-        // TODO: напишите решение здесь
-        return "";
+        string result = DayNames[day] + ": ";
+    bool found = false;
+
+    for (int pair = 1; pair <= 6; pair++)
+    {
+        for (int i = 0; i < lessons.Length; i++)
+        {
+            if (lessons[i].Day == day && lessons[i].Pair == pair)
+            {
+                if (found)
+                {
+                    result += "; ";
+                }
+
+                result += lessons[i].ToString();
+                found = true;
+            }
+        }
+    }
+
+    if (!found)
+    {
+        result += "нет пар";
+    }
+        return result;
     }
 
     static void Main(string[] args)
